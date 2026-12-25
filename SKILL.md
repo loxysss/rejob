@@ -9,7 +9,7 @@ description: >-
 
 完整技能路由与执行协议位于：
 - Antigravity 工作区技能入口：`.agents/skills/rejob/SKILL.md`
-- Claude Code 工作区技能入口：`.claude/skills/rejob/SKILL.md`
+- Antigravity 全局插件清单：`plugin.json`
 - 子协议：
   - 多平台岗位检索与评分：`.agents/skills/rejob/references/job-hunt.md`
   - 天眼查/企查查防骗排雷与逐岗建议：`.agents/skills/rejob/references/company-vet.md`

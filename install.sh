@@ -62,7 +62,7 @@ if [ "$INSTALL_PLUGIN" -eq 1 ]; then
 fi
 
 echo "[4/4] Setup complete!"
-echo "  Open this folder in Antigravity or Claude Code and say:"
+echo "  Open this folder in Antigravity (or enable the global ReJob plugin) and say:"
 echo "  - 「用 rejob 帮我在 XX 城市找 XX 岗位」"
 echo "  - 「帮我用天眼查/企查查查一下 XX 公司靠不靠谱」"
 echo "  - 「我约了 XX 公司 XX 岗位面试，该怎么准备、会问什么问题？」"

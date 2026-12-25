@@ -4,7 +4,7 @@
 
 ## 核心约束
 
-1. **禁止用纯搜索编造岗位**：招聘岗位必须通过浏览器工具（Antigravity `browser` 子代理或 Playwright MCP）在真实页面采集并落盘为 JSON（写入 `_meta.tool_used = "antigravity_browser"` 或 `"mcp"`）。
+1. **禁止用纯搜索编造岗位**：招聘岗位必须通过 Antigravity 内置 `browser` 子代理在真实页面采集并落盘为 JSON（写入 `_meta.tool_used = "antigravity_browser"`）。
 2. **登录/验证码暂停**：遇到登录弹窗、扫码或滑块验证，立即暂停并请用户在可见浏览器中手动完成，完成后再继续，绝不尝试绕过。
 3. **保留 JD 与链接**：尽量提取 `title`、`company`、`salary`、`experience`、`education`、`location`、`benefits`、`company_size`、`financing_stage`、`job_url`、`job_description`，为后续防骗背调和面试题预测提供依据。
 4. **客观汇报**：采集完成后运行 `collect_report.py` 原文展示覆盖情况。

@@ -29,7 +29,7 @@ description: >-
 ## 全局铁律（所有场景必须遵守）
 
 1. **真实采集、绝不编造**：
-   - 招聘岗位必须通过浏览器工具（Antigravity 内置 `browser` 子代理或 Playwright MCP）在真实页面采集并落盘 JSON（标注 `_meta.tool_used`），禁止仅用 WebSearch 凭空拼凑岗位列表。
+   - 招聘岗位必须通过 Antigravity 内置 `browser` 子代理在真实页面采集并落盘 JSON（标注 `_meta.tool_used = "antigravity_browser"`），禁止仅用 WebSearch 凭空拼凑岗位列表。
    - 企业工商与风险数据必须附带天眼查、企查查、国家企业信用信息公示系统或真实口碑摘录 `snippets`，并经 `scripts/vet/company_vet.py verify-evidence` 代码核验；查不到的字段如实标注“未查到/需登录后复核”。
 2. **绝不绕过登录与人机验证**：在招聘网站、天眼查或企查查遇到登录弹窗、扫码或验证码时，立即暂停并请用户在可见浏览器窗口中手动完成，完成后继续。
 3. **代码门禁驱动**：采集覆盖率由 `scripts/pipeline/collect_report.py` 客观生成，防骗评级由 `scripts/vet/company_vet.py` 确定性引擎计算，面试备战与真题复盘由 `scripts/interview/interview_prep.py` 落盘，管线状态校验由 `scripts/pipeline/pipeline.py` 把关。

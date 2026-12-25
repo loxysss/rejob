@@ -9,14 +9,6 @@ data/profile.yaml
 .env
 .env.*
 
-# Agent 本地会话与浏览器登录态/Cookie
-.claude/settings.local.json
-.claude/scheduled_tasks.json
-.claude/worktrees/
-.claude/browser_state/
-.claude/browser_profile/
-.playwright-mcp/
-
 # Python 缓存与虚拟环境
 __pycache__/
 *.py[cod]

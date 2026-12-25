@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](#快速开始)
-[![Antigravity & Claude Code](https://img.shields.io/badge/Runtime-Antigravity%20%7C%20Claude%20Code-purple)](#快速开始)
+[![Runtime: Antigravity](https://img.shields.io/badge/Runtime-Antigravity-purple)](#快速开始)
 [![Co-built with Google Antigravity](https://img.shields.io/badge/Co--built%20with-Google%20Antigravity-4285F4?logo=google&logoColor=white)](https://github.com/google-antigravity)
 
 </div>
@@ -43,9 +43,7 @@
 
 ### 前置要求
 - **Python 3.10+**
-- AI Agent 运行环境任选其一：
-  - **Antigravity（推荐，零额外依赖）**：直接打开克隆下来的 `rejob` 目录，自动发现 `.agents/skills/rejob`，使用内置浏览器子代理完成采集和背调。
-  - **Claude Code**：支持 `.claude/skills/rejob` 与 `.mcp.json`（需 Node.js + Chrome，可运行 `python scripts/install/configure_mcp.py` 检查环境）。
+- **Google Antigravity**：零额外依赖（不需要 Node.js 或外部浏览器插件），直接复用 Antigravity 内置浏览器子代理完成岗位采集与背调；支持打开目录即用或一键安装为 Antigravity 全局插件。
 
 ### 1. 克隆并初始化
 
@@ -78,7 +76,7 @@ bash install.sh --plugin
 
 ### 3. 一句话开始使用
 
-在 Antigravity 或 Claude Code 中打开 `rejob` 目录，直接对话：
+在 Antigravity 中打开 `rejob` 目录（或已通过 `-InstallPlugin` / `--plugin` 安装为全局插件后在任意工作区），直接对话：
 
 * **多平台找岗位**
   > 「用 rejob 帮我在上海看看 AI 产品经理的岗位，先跑 BOSS直聘和猎聘」
@@ -95,19 +93,18 @@ bash install.sh --plugin
 
 ```text
 rejob/
+├── plugin.json                          # Antigravity 插件清单
+├── assets/logo.svg                      # 插件图标
 ├── SKILL.md                             # Agent Skill 根目录入口
-├── CLAUDE.md                            # Claude Code / 通用 Agent 项目指令
-├── .agents/skills/rejob/                # Antigravity 原生 Skill（自动发现）
+├── .agents/skills/rejob/                # Antigravity 原生 Skill（工作区自动发现）
 │   ├── SKILL.md
 │   └── references/
 │       ├── job-hunt.md                  # 模块 1：多平台检索与评分协议
 │       ├── company-vet.md               # 模块 2：天眼查/企查查防骗排雷协议
 │       └── interview-prep.md            # 模块 3：约面 SOP、题库与复盘协议
-├── .claude/skills/rejob/                # Claude Code 同步 Skill
-├── .mcp.json                            # Playwright MCP 配置（Claude Code 可选）
 ├── config.yaml                          # 评分权重、防骗关键词与风险扣分配置
 ├── profile.example.yaml                 # 个人求职档案示例模板
-├── setup.ps1 / install.sh               # Windows / macOS & Linux 一键初始化
+├── setup.ps1 / install.sh               # Windows / macOS & Linux 一键初始化（含安装全局插件）
 ├── requirements.txt
 └── scripts/
     ├── pipeline/                        # 5 管线状态机与客观覆盖率报告
@@ -115,8 +112,7 @@ rejob/
     ├── enterprise/                      # 政府资质名录清洗 → 评分 → 格式化
     ├── enrich/                          # 资质匹配富化 → 低质软标记 → 格式化
     ├── vet/company_vet.py               # ★ 天眼查/企查查防骗排雷 & 逐岗建议引擎
-    ├── interview/interview_prep.py      # ★ 约面备战作战包、题库预测与复盘沉淀
-    └── install/configure_mcp.py         # 环境检测工具
+    └── interview/interview_prep.py      # ★ 约面备战作战包、题库预测与复盘沉淀
 ```
 
 ---

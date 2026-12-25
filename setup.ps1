@@ -58,7 +58,7 @@ if ($InstallPlugin) {
 }
 
 Write-Host "`n[4/4] 初始化完成！" -ForegroundColor Green
-Write-Host "  用 Antigravity 或 Claude Code 打开本目录即可开始：" -ForegroundColor White
+Write-Host "  用 Antigravity 打开本目录（或开启全局插件 ReJob）即可开始：" -ForegroundColor White
 Write-Host "  - 「用 rejob 帮我在 XX 城市找 XX 岗位」" -ForegroundColor Gray
 Write-Host "  - 「帮我用天眼查/企查查查一下 XX 公司靠不靠谱」" -ForegroundColor Gray
 Write-Host "  - 「我约了 XX 公司 XX 岗位面试，该怎么准备、会问什么问题？」" -ForegroundColor Gray
