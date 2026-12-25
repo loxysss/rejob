@@ -1,0 +1,29 @@
+{
+  "name": "rejob",
+  "version": "1.0.0",
+  "description": "ReJob — 本地求职全流程 Agent Skill：多平台岗位检索评分、天眼查/企查查防骗排雷、逐岗投递建议与约面备战题库",
+  "author": "loxysss",
+  "skills": {
+    "rejob": "SKILL.md"
+  },
+  "keywords": [
+    "rejob",
+    "job-hunt",
+    "求职",
+    "招聘",
+    "防骗",
+    "天眼查",
+    "企查查",
+    "面试准备",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loxysss/rejob.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loxysss/rejob/issues"
+  },
+  "homepage": "https://github.com/loxysss/rejob#readme"
+}

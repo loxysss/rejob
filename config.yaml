@@ -1,0 +1,117 @@
+# ReJob 本地求职助手配置文件
+scoring:
+  weights:
+    salary: 10
+    experience: 4
+    education: 3
+    relevance: 5
+  salary_tiers:
+    - max_k: 4
+      score: 1
+    - max_k: 6
+      score: 2
+    - max_k: 8
+      score: 3
+    - max_k: 10
+      score: 4
+    - max_k: 15
+      score: 5
+    - max_k: 20
+      score: 6
+    - max_k: 30
+      score: 7
+    - max_k: 999
+      score: 8
+  salary_default_score: 3
+  experience:
+    "3-5年": 5
+    "5-10年": 4
+    "1-3年": 4
+    "不限": 3
+    "实习": 2
+    "应届": 2
+    "10年以上": 3
+    default: 3
+  education:
+    "博士": 5
+    "硕士": 5
+    "本科": 5
+    "大专": 4
+    default: 3
+  relevance_filter:
+    min_score: 4
+  company_filter:
+    exclude_patterns:
+      - "某"
+      - "商贸店"
+      - "理疗馆"
+      - "美容院"
+      - "养生馆"
+    min_chinese_chars: 3
+  tags:
+    need_deep_threshold: 60
+  enterprise_filter:
+    enable: true
+    exclude_hourly_wage: true
+
+# 企业背调与防骗排雷配置（天眼查 / 企查查 / 国家企业信用信息公示系统 / 全网口碑）
+vet:
+  # 高危一票否决（直接红灯 🔴，评分大幅扣减）
+  fatal_operating_statuses:
+    - "注销"
+    - "吊销"
+    - "迁出"
+    - "停业"
+    - "清算"
+    - "撤销"
+  # 招聘骗局/雷区关键词（扫描 JD、福利、全网口碑 snippets）
+  scam_keywords:
+    high_risk:
+      - "培训贷"
+      - "招转培"
+      - "先培训后上岗"
+      - "实训费"
+      - "贷款培训"
+      - "交押金"
+      - "服装费"
+      - "体检费自理"
+      - "刷单"
+      - "杀猪盘"
+      - "传销"
+      - "黑中介"
+      - "皮包公司"
+      - "欠薪"
+      - "跑路"
+      - "拖欠工资"
+      - "强制贷款"
+    medium_risk:
+      - "无底薪"
+      - "纯提成"
+      - "试用期不交社保"
+      - "不买五险"
+      - "单休"
+      - "大小周"
+      - "挂羊头卖狗肉"
+      - "外包驻场"
+      - "电销"
+      - "邀约面试收费"
+      - "频繁裁员"
+      - "仲裁"
+      - "压工资"
+      - "试用期辞退"
+  # 参保人数与宣称规模剪刀差检测阈值
+  min_insured_for_100plus_claim: 15
+  min_insured_for_50plus_claim: 5
+  # 风险扣分（叠加到 final_score 形成 vetted_score）
+  score_adjustments:
+    green: 0
+    yellow: -12
+    red: -50
+
+# 面试备战配置
+interview:
+  default_rounds:
+    - "一面（业务/技术面）"
+    - "二面（负责人/总监面）"
+    - "HR面（谈薪与背调）"
+  default_question_count: 15

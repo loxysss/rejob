@@ -1,0 +1,33 @@
+# 运行时与个人隐私数据（严禁提交到 GitHub）
+data/
+data/.verify_blocked
+data/profile.yaml
+
+# 备份与环境变量
+*.bak
+*.bak.*
+.env
+.env.*
+
+# Agent 本地会话与浏览器登录态/Cookie
+.claude/settings.local.json
+.claude/scheduled_tasks.json
+.claude/worktrees/
+.claude/browser_state/
+.claude/browser_profile/
+.playwright-mcp/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 打包产物与调试日志
+*.zip
+debug.out
+
+# 系统文件
+.DS_Store
+Thumbs.db

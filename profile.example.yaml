@@ -1,0 +1,40 @@
+# 个人求职档案（复制到 data/profile.yaml 后填写；不填也可直接通过对话提供信息）
+# 仅保存在本地，不会上传到任何外部服务。
+
+basic:
+  target_cities: ["上海", "杭州"]
+  target_roles: ["AI产品经理", "后端开发工程师"]
+  years_of_experience: "3年"
+  education: "本科"
+  current_salary_k: ""        # 可选，如 "18k"
+  expected_salary_k: "22k-30k"
+  earliest_start: "1个月内"
+
+skills:
+  core:
+    - "Python / SQL"
+    - "需求分析 / PRD / 原型设计"
+  bonus:
+    - "大模型应用 / RAG / Agent 工作流"
+
+# 代表项目（用于自动映射 JD 匹配度 + 生成面试 STAR 故事库）
+projects:
+  - name: "示例项目：智能客服问答系统"
+    role: "核心负责人"
+    situation: "客服人工工单量大，重复咨询占比 60%"
+    action: "搭建知识库检索+意图路由，灰度上线并持续优化召回率"
+    result: "自助解决率从 35% 提升至 68%，人力成本下降 30%"
+
+# 求职底线与红线（自动用于岗位建议与排雷）
+preferences:
+  must_have:
+    - "双休"
+    - "入职即缴纳五险一金"
+  deal_breakers:
+    - "招转培 / 培训贷"
+    - "外包驻场"
+    - "长期无偿加班 / 拖欠工资"
+  salary_weight: 10
+  experience_weight: 4
+  education_weight: 3
+  relevance_weight: 5
