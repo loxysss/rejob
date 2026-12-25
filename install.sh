@@ -2,7 +2,7 @@
 # ============================================================
 # ReJob — macOS / Linux 一键初始化脚本
 # 用法:
-#   bash install.sh           # 仅初始化本地运行环境
+#   bash install.sh           # 初始化本地运行环境（若已克隆到 ~/.gemini/config/plugins/rejob 则直接生效）
 #   bash install.sh --plugin  # 同时安装为 Antigravity 全局插件
 # ============================================================
 set -e
@@ -50,14 +50,19 @@ echo ""
 if [ "$INSTALL_PLUGIN" -eq 1 ]; then
   echo "[Optional] Installing as Antigravity global plugin..."
   PLUGIN_DST="$HOME/.gemini/config/plugins/rejob"
-  mkdir -p "$PLUGIN_DST/skills/rejob/references" "$PLUGIN_DST/assets" "$PLUGIN_DST/scripts"
-  cp plugin.json "$PLUGIN_DST/plugin.json"
-  cp assets/logo.svg "$PLUGIN_DST/assets/logo.svg"
-  cp .agents/skills/rejob/SKILL.md "$PLUGIN_DST/skills/rejob/SKILL.md"
-  cp -r .agents/skills/rejob/references/* "$PLUGIN_DST/skills/rejob/references/"
-  cp -r scripts/* "$PLUGIN_DST/scripts/"
-  cp README.md LICENSE config.yaml profile.example.yaml requirements.txt "$PLUGIN_DST/"
-  echo "  Installed to: $PLUGIN_DST"
+  mkdir -p "$(dirname "$PLUGIN_DST")"
+  if [ "$SCRIPT_DIR" = "$PLUGIN_DST" ]; then
+    echo "  Already inside Antigravity global plugins directory ($PLUGIN_DST)."
+  else
+    mkdir -p "$PLUGIN_DST/skills/rejob/references" "$PLUGIN_DST/assets" "$PLUGIN_DST/scripts"
+    cp plugin.json "$PLUGIN_DST/plugin.json"
+    cp assets/logo.svg "$PLUGIN_DST/assets/logo.svg"
+    cp skills/rejob/SKILL.md "$PLUGIN_DST/skills/rejob/SKILL.md"
+    cp -r skills/rejob/references/* "$PLUGIN_DST/skills/rejob/references/"
+    cp -r scripts/* "$PLUGIN_DST/scripts/"
+    cp README.md LICENSE config.yaml profile.example.yaml requirements.txt "$PLUGIN_DST/"
+    echo "  Installed to: $PLUGIN_DST"
+  fi
   echo ""
 fi
 

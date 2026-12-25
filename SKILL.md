@@ -8,11 +8,11 @@ description: >-
 # ReJob — 本地求职全流程助手
 
 完整技能路由与执行协议位于：
+- Antigravity 原生插件入口：`plugin.json` + `skills/rejob/SKILL.md`
 - Antigravity 工作区技能入口：`.agents/skills/rejob/SKILL.md`
-- Antigravity 全局插件清单：`plugin.json`
 - 子协议：
-  - 多平台岗位检索与评分：`.agents/skills/rejob/references/job-hunt.md`
-  - 天眼查/企查查防骗排雷与逐岗建议：`.agents/skills/rejob/references/company-vet.md`
-  - 约面备战、题库预测与复盘：`.agents/skills/rejob/references/interview-prep.md`
+  - 多平台岗位检索与评分：`skills/rejob/references/job-hunt.md`
+  - 天眼查/企查查防骗排雷与逐岗建议：`skills/rejob/references/company-vet.md`
+  - 约面备战、题库预测与复盘：`skills/rejob/references/interview-prep.md`
 
 详见 `README.md`。

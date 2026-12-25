@@ -45,25 +45,41 @@
 - **Python 3.10+**
 - **Google Antigravity**：零额外依赖（不需要 Node.js 或外部浏览器插件），直接复用 Antigravity 内置浏览器子代理完成岗位采集与背调；支持打开目录即用或一键安装为 Antigravity 全局插件。
 
-### 1. 克隆并初始化
+### 1. 安装方式（任选其一，均可在 Antigravity「插件」面板显示 **ReJob**）
+
+#### 方式 A：直接克隆为 Antigravity 全局插件（最省事，任意工作区可用）
+
+**Windows (PowerShell)：**
+```powershell
+git clone https://github.com/loxysss/rejob.git "$env:USERPROFILE\.gemini\config\plugins\rejob"
+cd "$env:USERPROFILE\.gemini\config\plugins\rejob"
+.\setup.ps1
+```
+
+**macOS / Linux：**
+```bash
+git clone https://github.com/loxysss/rejob.git ~/.gemini/config/plugins/rejob
+cd ~/.gemini/config/plugins/rejob
+bash install.sh
+```
+
+#### 方式 B：克隆到任意目录并一键安装插件
 
 **Windows (PowerShell)：**
 ```powershell
 git clone https://github.com/loxysss/rejob.git
 cd rejob
-.\setup.ps1                 # 仅当前工作区使用
-# 或加上 -InstallPlugin 安装为 Antigravity 全局插件（可在「插件」面板管理开关）：
-.\setup.ps1 -InstallPlugin
+.\setup.ps1 -InstallPlugin   # 安装全局插件（或去掉 -InstallPlugin 仅当前目录使用）
 ```
 
 **macOS / Linux：**
 ```bash
 git clone https://github.com/loxysss/rejob.git
 cd rejob
-bash install.sh             # 仅当前工作区使用
-# 或加上 --plugin 安装为 Antigravity 全局插件：
-bash install.sh --plugin
+bash install.sh --plugin     # 安装全局插件（或去掉 --plugin 仅当前目录使用）
 ```
+
+> 安装后如「插件」列表暂未刷出新卡片，刷新界面或重启一次 Antigravity 即可看到 **ReJob**。
 
 初始化脚本会自动：
 1. 安装 Python 依赖（`pyyaml`、`requests`、`openpyxl`）
@@ -93,15 +109,16 @@ bash install.sh --plugin
 
 ```text
 rejob/
-├── plugin.json                          # Antigravity 插件清单
+├── plugin.json                          # Antigravity 原生插件清单
 ├── assets/logo.svg                      # 插件图标
 ├── SKILL.md                             # Agent Skill 根目录入口
-├── .agents/skills/rejob/                # Antigravity 原生 Skill（工作区自动发现）
+├── skills/rejob/                        # Antigravity 原生插件 Skill 目录
 │   ├── SKILL.md
 │   └── references/
 │       ├── job-hunt.md                  # 模块 1：多平台检索与评分协议
 │       ├── company-vet.md               # 模块 2：天眼查/企查查防骗排雷协议
 │       └── interview-prep.md            # 模块 3：约面 SOP、题库与复盘协议
+├── .agents/skills/rejob/                # 工作区直接打开时的自动发现入口（与 skills/rejob 同步）
 ├── config.yaml                          # 评分权重、防骗关键词与风险扣分配置
 ├── profile.example.yaml                 # 个人求职档案示例模板
 ├── setup.ps1 / install.sh               # Windows / macOS & Linux 一键初始化（含安装全局插件）

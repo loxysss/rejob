@@ -1,7 +1,7 @@
 ﻿# ============================================================
 # ReJob — Windows PowerShell 一键初始化脚本
 # 用法:
-#   .\setup.ps1                  # 仅初始化本地运行环境
+#   .\setup.ps1                  # 初始化本地运行环境（若已克隆到全局 plugins\rejob 目录则直接生效）
 #   .\setup.ps1 -InstallPlugin   # 同时安装为 Antigravity 全局插件（可在插件面板看到 ReJob）
 # ============================================================
 param(
@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Root = (Resolve-Path (Split-Path -Parent $MyInvocation.MyCommand.Path)).Path
 Set-Location $Root
 
 Write-Host "==========================================" -ForegroundColor Cyan
@@ -44,17 +44,23 @@ python scripts/pipeline/pipeline.py self-test
 
 if ($InstallPlugin) {
     Write-Host "`n[可选] 安装为 Antigravity 全局插件..." -ForegroundColor Yellow
-    $PluginDst = Join-Path $env:USERPROFILE ".gemini\config\plugins\rejob"
-    New-Item -ItemType Directory -Force -Path "$PluginDst\skills\rejob\references","$PluginDst\assets","$PluginDst\scripts" | Out-Null
-    Copy-Item "plugin.json" "$PluginDst\plugin.json" -Force
-    Copy-Item "assets\logo.svg" "$PluginDst\assets\logo.svg" -Force
-    Copy-Item ".agents\skills\rejob\SKILL.md" "$PluginDst\skills\rejob\SKILL.md" -Force
-    Copy-Item ".agents\skills\rejob\references\*" "$PluginDst\skills\rejob\references\" -Force
-    Copy-Item "scripts\*" "$PluginDst\scripts\" -Recurse -Force
-    foreach ($f in @("README.md","LICENSE","config.yaml","profile.example.yaml","requirements.txt")) {
-        Copy-Item $f "$PluginDst\$f" -Force
+    $PluginDst = [System.IO.Path]::GetFullPath((Join-Path $env:USERPROFILE ".gemini\config\plugins\rejob"))
+    $NormRoot = [System.IO.Path]::GetFullPath($Root).TrimEnd('\')
+    $NormDst = $PluginDst.TrimEnd('\')
+    if ($NormRoot -ieq $NormDst) {
+        Write-Host "  当前目录已是 Antigravity 全局插件目录，无需重复复制！" -ForegroundColor Green
+    } else {
+        New-Item -ItemType Directory -Force -Path "$PluginDst\skills\rejob\references","$PluginDst\assets","$PluginDst\scripts" | Out-Null
+        Copy-Item "plugin.json" "$PluginDst\plugin.json" -Force
+        Copy-Item "assets\logo.svg" "$PluginDst\assets\logo.svg" -Force
+        Copy-Item "skills\rejob\SKILL.md" "$PluginDst\skills\rejob\SKILL.md" -Force
+        Copy-Item "skills\rejob\references\*" "$PluginDst\skills\rejob\references\" -Force
+        Copy-Item "scripts\*" "$PluginDst\scripts\" -Recurse -Force
+        foreach ($f in @("README.md","LICENSE","config.yaml","profile.example.yaml","requirements.txt")) {
+            Copy-Item $f "$PluginDst\$f" -Force
+        }
+        Write-Host "  已安装到: $PluginDst（刷新或重启 Antigravity 后即可在「插件」列表看到 ReJob）" -ForegroundColor Green
     }
-    Write-Host "  已安装到: $PluginDst（刷新或重启 Antigravity 后即可在「插件」列表看到 ReJob）" -ForegroundColor Green
 }
 
 Write-Host "`n[4/4] 初始化完成！" -ForegroundColor Green
