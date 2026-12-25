@@ -312,11 +312,26 @@ def evaluate_company_risk(entry: dict, claimed_size: str, job_texts: str, config
     reputation = str(entry.get("reputation_notes") or "")
     scan_corpus = f"{job_texts}\n{reputation}\n{snippets_text}"
 
-    # 过滤掉明确否定语境（如“无欠薪”“暂无招转培反馈”“非培训贷”）
+    # 过滤掉明确否定语境（按分句检查，避免“未检索到欠薪、仲裁或招转培等负面记录”误报）
+    NEG_PREFIXES = (
+        "无", "暂无", "未发现", "未检索到", "未查到", "未见", "没有",
+        "不存在", "不是", "非", "不涉及", "不存", "0条", "零",
+    )
+
     def _kw_present_positive(kw: str, text: str) -> bool:
         for m in re.finditer(re.escape(kw), text):
-            prefix = text[max(0, m.start() - 6):m.start()]
-            if any(neg in prefix for neg in ("无", "暂无", "未发现", "没有", "不是", "非", "不涉及", "0条")):
+            # 取同一分句中关键词前后的上下文
+            left_bound = max(
+                (text.rfind(sep, 0, m.start()) for sep in ("。", "；", ";", "！", "!", "\n", "，", ",")),
+            )
+            clause_before = text[left_bound + 1:m.start()]
+            right_candidates = [text.find(sep, m.end()) for sep in ("。", "；", ";", "！", "!", "\n", "，", ",")]
+            right_candidates = [idx for idx in right_candidates if idx != -1]
+            right_bound = min(right_candidates) if right_candidates else len(text)
+            clause_after = text[m.end():right_bound]
+            if any(neg in clause_before for neg in NEG_PREFIXES):
+                continue
+            if any(neg in clause_after[:10] for neg in ("无记录", "0条", "暂无", "未发现", "未查到", "不存在")):
                 continue
             return True
         return False
