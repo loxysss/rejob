@@ -8,6 +8,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](#快速开始)
 [![Antigravity & Claude Code](https://img.shields.io/badge/Runtime-Antigravity%20%7C%20Claude%20Code-purple)](#快速开始)
+[![Co-built with Google Antigravity](https://img.shields.io/badge/Co--built%20with-Google%20Antigravity-4285F4?logo=google&logoColor=white)](https://github.com/google-antigravity)
 
 </div>
 
@@ -126,5 +127,6 @@ rejob/
 
 ## 致谢与开源协议
 
+* 本项目由 **[loxysss](https://github.com/loxysss)** 与 **[Google Antigravity](https://github.com/google-antigravity)** 协作设计与构建。
 * 本项目架构设计与基础岗位/企业管线借鉴并衍生自 [`RychiiiD/bole-skill`](https://github.com/RychiiiD/bole-skill)，感谢原作者的精彩工程实践。
 * 本项目基于 [MIT License](LICENSE) 开源，按“原样”提供，不附带任何明示或暗示担保。
