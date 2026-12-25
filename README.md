@@ -53,14 +53,18 @@
 ```powershell
 git clone https://github.com/loxysss/rejob.git
 cd rejob
-.\setup.ps1
+.\setup.ps1                 # 仅当前工作区使用
+# 或加上 -InstallPlugin 安装为 Antigravity 全局插件（可在「插件」面板管理开关）：
+.\setup.ps1 -InstallPlugin
 ```
 
 **macOS / Linux：**
 ```bash
 git clone https://github.com/loxysss/rejob.git
 cd rejob
-bash install.sh
+bash install.sh             # 仅当前工作区使用
+# 或加上 --plugin 安装为 Antigravity 全局插件：
+bash install.sh --plugin
 ```
 
 初始化脚本会自动：

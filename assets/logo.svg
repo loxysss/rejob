@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="rejob-bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="rejob-accent" x1="36" y1="36" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge with ~10% outer margin -->
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#rejob-bg)"/>
+  <!-- Briefcase handle -->
+  <path d="M50 42V36C50 32.6863 52.6863 30 56 30H72C75.3137 30 78 32.6863 78 36V42" stroke="#E0E7FF" stroke-width="6" stroke-linecap="round"/>
+  <!-- Briefcase body -->
+  <rect x="30" y="42" width="68" height="50" rx="12" stroke="url(#rejob-accent)" stroke-width="6" fill="rgba(255,255,255,0.10)"/>
+  <!-- Verification shield check inside briefcase (anti-scam + job match) -->
+  <path d="M51 67L60.5 76.5L78 58" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

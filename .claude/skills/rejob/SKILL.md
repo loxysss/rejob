@@ -7,7 +7,14 @@ description: >-
 
 # ReJob — 本地求职全流程助手
 
-所有脚本位于本仓库根目录的 `scripts/` 下，运行数据全程保存在本地 `data/`（已加入 `.gitignore`，绝不上传第三方）。
+## 运行目录自动定位
+
+执行 Python 脚本前，按以下优先级确定 `$REJOB_ROOT`：
+1. 若当前工作区根目录下存在 `scripts/vet/company_vet.py`，则 `$REJOB_ROOT` = 当前工作区根目录；
+2. 若当前工作区子目录 `rejob/scripts/vet/company_vet.py` 存在，则 `$REJOB_ROOT` = `<workspace>/rejob`；
+3. 否则使用本插件内置目录：Windows 为 `%USERPROFILE%\.gemini\config\plugins\rejob`，macOS/Linux 为 `~/.gemini/config/plugins/rejob`。
+
+所有运行数据保存在 `$REJOB_ROOT/data/`，全程本地化，不上传任何第三方。
 
 ## 能力路由（按用户意图按需读取对应子协议）
 
@@ -26,9 +33,9 @@ description: >-
    - 企业工商与风险数据必须附带天眼查、企查查、国家企业信用信息公示系统或真实口碑摘录 `snippets`，并经 `scripts/vet/company_vet.py verify-evidence` 代码核验；查不到的字段如实标注“未查到/需登录后复核”。
 2. **绝不绕过登录与人机验证**：在招聘网站、天眼查或企查查遇到登录弹窗、扫码或验证码时，立即暂停并请用户在可见浏览器窗口中手动完成，完成后继续。
 3. **代码门禁驱动**：采集覆盖率由 `scripts/pipeline/collect_report.py` 客观生成，防骗评级由 `scripts/vet/company_vet.py` 确定性引擎计算，面试备战与真题复盘由 `scripts/interview/interview_prep.py` 落盘，管线状态校验由 `scripts/pipeline/pipeline.py` 把关。
-4. **个人履历联动**：若 `data/profile.yaml` 存在，自动读取用户的目标岗位、核心技能、代表项目 STAR 案例与期望薪资，用于个性化投递建议与面试答题定制。
+4. **个人履历联动**：若 `$REJOB_ROOT/data/profile.yaml` 存在，自动读取用户的目标岗位、核心技能、代表项目 STAR 案例与期望薪资，用于个性化投递建议与面试答题定制。
 
-## 常用命令速查（在仓库根目录执行）
+## 常用命令速查（在 `$REJOB_ROOT` 下执行）
 
 ```bash
 # 查看 5 条管线状态 / 运行全量自检

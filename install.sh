@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 # ============================================================
 # ReJob — macOS / Linux 一键初始化脚本
-# 用法: bash install.sh
+# 用法:
+#   bash install.sh           # 仅初始化本地运行环境
+#   bash install.sh --plugin  # 同时安装为 Antigravity 全局插件
 # ============================================================
 set -e
+
+INSTALL_PLUGIN=0
+for arg in "$@"; do
+  if [ "$arg" = "--plugin" ]; then
+    INSTALL_PLUGIN=1
+  fi
+done
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
@@ -37,6 +46,20 @@ echo ""
 echo "[3/4] Running 5-pipeline self-test..."
 "$PYTHON_BIN" scripts/pipeline/pipeline.py self-test
 echo ""
+
+if [ "$INSTALL_PLUGIN" -eq 1 ]; then
+  echo "[Optional] Installing as Antigravity global plugin..."
+  PLUGIN_DST="$HOME/.gemini/config/plugins/rejob"
+  mkdir -p "$PLUGIN_DST/skills/rejob/references" "$PLUGIN_DST/assets" "$PLUGIN_DST/scripts"
+  cp plugin.json "$PLUGIN_DST/plugin.json"
+  cp assets/logo.svg "$PLUGIN_DST/assets/logo.svg"
+  cp .agents/skills/rejob/SKILL.md "$PLUGIN_DST/skills/rejob/SKILL.md"
+  cp -r .agents/skills/rejob/references/* "$PLUGIN_DST/skills/rejob/references/"
+  cp -r scripts/* "$PLUGIN_DST/scripts/"
+  cp README.md LICENSE config.yaml profile.example.yaml requirements.txt "$PLUGIN_DST/"
+  echo "  Installed to: $PLUGIN_DST"
+  echo ""
+fi
 
 echo "[4/4] Setup complete!"
 echo "  Open this folder in Antigravity or Claude Code and say:"

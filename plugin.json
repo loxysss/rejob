@@ -1,0 +1,21 @@
+{
+  "name": "rejob",
+  "displayName": "ReJob",
+  "description": "本地求职全流程助手：BOSS/猎聘/智联/前程无忧/拉勾多平台检索评分、天眼查/企查查防骗排雷、逐岗投递建议与约面备战题库。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "loxysss",
+    "url": "https://github.com/loxysss"
+  },
+  "homepage": "https://github.com/loxysss/rejob",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loxysss/rejob"
+  },
+  "suggestedPrompts": [
+    "帮我在上海找 AI 产品经理岗位，先跑 BOSS 直聘和猎聘",
+    "帮我用天眼查和企查查背调一下这家公司靠不靠谱，并结合岗位给我建议",
+    "我约了这家公司的面试，告诉我该怎么准备、会被问哪些问题"
+  ]
+}
